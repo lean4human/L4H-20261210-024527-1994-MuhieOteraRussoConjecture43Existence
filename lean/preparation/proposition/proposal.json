@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite group $X$ and a positive divisor $d$ of $|X|$, let $L_d(X)=\\{x\\in X:x^d=1\\}$",
+      "id": "root-count",
+      "lean_fragment": "noncomputable def muhieOteraRussoRootCount (G : Type) [Group G] (d : ℕ) : ℕ :=\n  Nat.card {x : G // x ^ d = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite group $X$ and a positive divisor $d$ of $|X|$, let $L_d(X)=\\{x\\in X:x^d=1\\}$ and $b_d(X)=|L_d(X)|/d$.",
+      "id": "local-breadth",
+      "lean_fragment": "noncomputable def muhieOteraRussoLocalBreadth (G : Type) [Group G] (d : ℕ) : ℕ :=\n  muhieOteraRussoRootCount G d / d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The global breadth is $B(X)=\\max_{d\\mid |X|} b_d(X)$.",
+      "id": "global-breadth",
+      "lean_fragment": "noncomputable def muhieOteraRussoGlobalBreadth (G : Type) [Group G] : ℕ :=\n  (Nat.card G).divisors.sup (muhieOteraRussoLocalBreadth G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The class $\\mathcal H$ consists of the finite groups $X$ satisfying $|X|\\le B(X)(B(X)+1)$.",
+      "id": "breadth-class",
+      "lean_fragment": "Nat.card G ≤ muhieOteraRussoGlobalBreadth G * (muhieOteraRussoGlobalBreadth G + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A nontrivial subgroup partition of $X$ is a set of at least two distinct nontrivial subgroups such that each element of $X$ other than the identity lies in exactly one member of the set.",
+      "id": "nontrivial-partition",
+      "lean_fragment": "def muhieOteraRussoHasNontrivialPartition (G : Type) [Group G] : Prop :=\n  ∃ P : Set (Subgroup G),\n    (∀ H ∈ P, H ≠ ⊥) ∧\n    (∃ H ∈ P, ∃ K ∈ P, H ≠ K) ∧\n    ∀ x : G, x ≠ 1 → ∃! H, H ∈ P ∧ x ∈ H",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist a simple finite group $G$ and a nonsimple finite group $K$, each without a nontrivial subgroup partition, such that $G,K\\in\\mathcal H$?",
+      "id": "two-existence-claims",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∃ (G : Type) (_ : Group G) (_ : Finite G),\n    IsSimpleGroup G ∧ ¬ muhieOteraRussoHasNontrivialPartition G ∧\n      Nat.card G ≤ muhieOteraRussoGlobalBreadth G * (muhieOteraRussoGlobalBreadth G + 1)) ∧\n  (∃ (G : Type) (_ : Group G) (_ : Finite G),\n    ¬ IsSimpleGroup G ∧ ¬ muhieOteraRussoHasNontrivialPartition G ∧\n      Nat.card G ≤ muhieOteraRussoGlobalBreadth G * (muhieOteraRussoGlobalBreadth G + 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4b7d482d6c383e222cb9b6b8defbb0580b2ed905",
+  "reading": {
+    "en": {
+      "contribution": "This target formalizes the two existence assertions in the second sentence of Conjecture 4.3 using separate finite-group witnesses.",
+      "credit": "Seid Kassaw Muhie, Daniele Ettore Otera, and Francesco G. Russo pose the question. The pinned TrureTuring theorem supplies both witnesses.",
+      "motivation": "The authors ask how far the breadth bound extends beyond finite groups with nontrivial subgroup partitions.",
+      "statement": "Do there exist a simple finite group $G$ and a nonsimple finite group $K$, each without a nontrivial subgroup partition, such that $G,K\\in\\mathcal H$?",
+      "title": "Muhie–Otera–Russo Conjecture 4.3 on groups without nontrivial partitions"
+    },
+    "zh": {
+      "contribution": "该目标将猜想 4.3 第二句录为两个存在命题的合取，分别要求一个有限单群和一个非单有限群。",
+      "credit": "Seid Kassaw Muhie、Daniele Ettore Otera 和 Francesco G. Russo 提出问题，固定版本的 TrureTuring 定理给出两个见证。",
+      "motivation": "作者考察全局广度给出的群阶上界能否也在没有非平凡子群分划的有限群中成立。",
+      "statement": "是否存在一个有限单群 $G$ 和一个非单的有限群 $K$，使得二者都没有非平凡的子群分划，并且 $G,K\\in\\mathcal H$？",
+      "title": "Muhie–Otera–Russo 猜想 4.3 中无非平凡分划的有限群"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-024527-1994-MuhieOteraRussoConjecture43Existence",
+  "review_scope": {
+    "boundary_cases": "Positive group order admits the divisor 1 and the root set contains the identity. Definition 1.2 treats nontrivial groups. The two-member predicate is false at order one and both fixed witnesses have order greater than one.",
+    "correspondence": {
+      "conclusion": "The conjunction requires a finite witness of each simplicity status, each meeting the same upper bound computed on that witness.",
+      "correspondence": "The frozen target counts a roots subtype, takes exact natural quotients at positive divisors, and expresses the two class memberships by the same weak inequality.",
+      "definitions": "Equations (1.1)–(1.3) define the roots and breadth. Equation (1.7) defines the class. Definition 1.2 gives subgroup partitions.",
+      "hypotheses": "Both groups must be finite. Each must satisfy its respective simplicity condition and have no nontrivial subgroup partition.",
+      "reviewer": "site-review-EmrXa986onmADF3WVG5dU1PAA3ng6IkMUqmZKn7NLEo",
+      "scope": "The second sentence supplies the existence scope. The first sentence of Conjecture 4.3 asks about the family list in Theorem 2.1.",
+      "source_statement": "The second sentence of Conjecture 4.3 on p. 13 asks whether the breadth class contains simple and nonsimple groups without a nontrivial partition."
+    },
+    "dependencies": "The target imports Mathlib, with natural division agreeing with the paper by Frobenius divisibility on the stated domain. The proposed proof cites the fixed TrureTuring declaration at lines 429–436.",
+    "domains": "Each existential binds a Type with a group structure and a finiteness proof. The breadth construction ranges over positive order divisors and the partition predicate ranges over sets of subgroups.",
+    "nonvacuity": "The proposition asserts actual existence in each simplicity class. The fixed TrureTuring result provides A₇ and Q₈ × C₂ with the required partition and breadth properties.",
+    "preparer": "site-publication-4b7d482d6c383e222cb9b6b8defbb0580b2ed905",
+    "reviewer": "site-review-EmrXa986onmADF3WVG5dU1PAA3ng6IkMUqmZKn7NLEo",
+    "source_sha256": "f9d69e2f440bb97ef81e4836a4033e3ec29038a6a06a715bddbdf4950647f157",
+    "target_digest": "16924b4aea3e2b440a3d063ea1cfc443c361a5fc5698c0600ba0c4886564fecf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Seid Kassaw Muhie",
+      "Daniele Ettore Otera",
+      "Francesco G. Russo"
+    ],
+    "locator": "§4, Conjecture 4.3, second sentence, printed and PDF p. 13. Definitions are in §1, equations (1.1)–(1.3) and (1.7) and Definition 1.2, pp. 1–2.",
+    "path": "README.md",
+    "prior_credit": "Seid Kassaw Muhie, Daniele Ettore Otera, and Francesco G. Russo pose the existence question in arXiv:2506.19675v1. The cited TrureTuring Lean theorem proves both existence claims using the alternating group A₇ and the direct product Q₈ × C₂.",
+    "revision": "4b7d482d6c383e222cb9b6b8defbb0580b2ed905",
+    "sha256": "f9d69e2f440bb97ef81e4836a4033e3ec29038a6a06a715bddbdf4950647f157"
+  },
+  "source_digest": "f9d69e2f440bb97ef81e4836a4033e3ec29038a6a06a715bddbdf4950647f157",
+  "sources": {
+    "README.md": {
+      "sha256": "f9d69e2f440bb97ef81e4836a4033e3ec29038a6a06a715bddbdf4950647f157"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def muhieOteraRussoRootCount (G : Type) [Group G] (d : ℕ) : ℕ :=\n  Nat.card {x : G // x ^ d = 1}\n\nnoncomputable def muhieOteraRussoLocalBreadth (G : Type) [Group G] (d : ℕ) : ℕ :=\n  muhieOteraRussoRootCount G d / d\n\nnoncomputable def muhieOteraRussoGlobalBreadth (G : Type) [Group G] : ℕ :=\n  (Nat.card G).divisors.sup (muhieOteraRussoLocalBreadth G)\n\ndef muhieOteraRussoHasNontrivialPartition (G : Type) [Group G] : Prop :=\n  ∃ P : Set (Subgroup G),\n    (∀ H ∈ P, H ≠ ⊥) ∧\n    (∃ H ∈ P, ∃ K ∈ P, H ≠ K) ∧\n    ∀ x : G, x ≠ 1 → ∃! H, H ∈ P ∧ x ∈ H\n\ndef wishpool_target_prop : Prop :=\n  (∃ (G : Type) (_ : Group G) (_ : Finite G),\n    IsSimpleGroup G ∧ ¬ muhieOteraRussoHasNontrivialPartition G ∧\n      Nat.card G ≤ muhieOteraRussoGlobalBreadth G * (muhieOteraRussoGlobalBreadth G + 1)) ∧\n  (∃ (G : Type) (_ : Group G) (_ : Finite G),\n    ¬ IsSimpleGroup G ∧ ¬ muhieOteraRussoHasNontrivialPartition G ∧\n      Nat.card G ≤ muhieOteraRussoGlobalBreadth G * (muhieOteraRussoGlobalBreadth G + 1))\n",
+    "state": "preparing",
+    "target_digest": "16924b4aea3e2b440a3d063ea1cfc443c361a5fc5698c0600ba0c4886564fecf"
+  },
+  "target_id": "proposition"
+}
