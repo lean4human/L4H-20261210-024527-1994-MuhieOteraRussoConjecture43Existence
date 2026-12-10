@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-024527-1994-MuhieOteraRussoConjecture43Existence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do there exist a simple finite group $G$ and a nonsimple finite group $K$, each without a nontrivial subgroup partition, such that $G,K\\in\\mathcal H$?",
+          "title": "Muhie–Otera–Russo Conjecture 4.3 on groups without nontrivial partitions",
+          "value": "The question asks whether the order bound defining $\\mathcal H$ can hold without a nontrivial subgroup partition in both simplicity classes."
+        },
+        "zh": {
+          "statement": "是否存在一个有限单群 $G$ 和一个非单的有限群 $K$，使得二者都没有非平凡的子群分划，并且 $G,K\\in\\mathcal H$？",
+          "title": "Muhie–Otera–Russo 猜想 4.3 中无非平凡分划的有限群",
+          "value": "该问题检验在没有非平凡子群分划时，定义 $\\mathcal H$ 的群阶上界能否分别在有限单群和非单有限群上成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Seid Kassaw Muhie",
+          "Daniele Ettore Otera",
+          "Francesco G. Russo"
+        ],
+        "locator": "§4, Conjecture 4.3, second sentence, printed and PDF p. 13. Definitions are in §1, equations (1.1)–(1.3) and (1.7) and Definition 1.2, pp. 1–2.",
+        "path": "README.md",
+        "prior_credit": "Seid Kassaw Muhie, Daniele Ettore Otera, and Francesco G. Russo pose the existence question in arXiv:2506.19675v1. The cited TrureTuring Lean theorem proves both existence claims using the alternating group A₇ and the direct product Q₈ × C₂.",
+        "revision": "4b7d482d6c383e222cb9b6b8defbb0580b2ed905",
+        "sha256": "f9d69e2f440bb97ef81e4836a4033e3ec29038a6a06a715bddbdf4950647f157"
+      },
+      "state": "preparing",
+      "target_digest": "16924b4aea3e2b440a3d063ea1cfc443c361a5fc5698c0600ba0c4886564fecf"
+    }
+  }
 }
