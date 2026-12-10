@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At d = 1, the equation holds only for the identity. The global breadth divisor set excludes d = 0.",
+      "clause": "root-count",
+      "conclusion": "The root count is the cardinality in equation (1.1), with the group identity given by the numeral 1 in Lean.",
+      "definitions": "The subtype contains exactly the elements whose d-th power equals the identity, and Nat.card counts those elements.",
+      "dependencies": "Mathlib supplies natural powers in groups, subtypes and Nat.card. This definition needs no imported proof from TrureTuring.",
+      "hypotheses": "Both existential branches supply finiteness and a group operation. The divisor domain is imposed by the global breadth definition.",
+      "nonvacuity": "The identity is a root for each admitted exponent, so each counted subtype is inhabited.",
+      "quantifiers": "For each finite group under consideration and each positive order divisor, the power test ranges over all group elements.",
+      "scope_and_credit": "The root set is credited to the Frobenius construction cited in §1 of the paper and reused in the authors’ conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator is positive on the admitted domain. At d = 1 the local breadth is one.",
+      "clause": "local-breadth",
+      "conclusion": "Lean natural division gives the integer quotient described in (1.2) on this domain, with the root count in the numerator.",
+      "definitions": "The numerator is Nat.card of the roots subtype and the denominator is the same d used in the power equation.",
+      "dependencies": "The local definition uses the root count and natural division. Exactness on the divisor domain follows from the paper’s cited divisibility fact.",
+      "hypotheses": "Frobenius divisibility cited with equation (1.1) makes the division exact for the positive divisors used in equation (1.2).",
+      "nonvacuity": "Every finite group has positive order and admits d = 1, so at least one local breadth is evaluated.",
+      "quantifiers": "The local breadth is evaluated for each positive divisor of the order of the finite group being tested.",
+      "scope_and_credit": "Equation (1.2) attributes the local breadth terminology to the earlier works cited as [6], [7] and [8].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inclusion of divisor 1 gives a nonempty set even at order one, where its maximum is the single value one.",
+      "clause": "global-breadth",
+      "conclusion": "The frozen global breadth uses Nat.card G as the divisor bound and applies local breadth at each index of that set.",
+      "definitions": "The supremum of natural-valued local breadths over the finite divisor set equals the maximum in equation (1.3).",
+      "dependencies": "The Lean definition uses Nat.divisors, Finset.sup and the local breadth already tied to equations (1.1) and (1.2).",
+      "hypotheses": "A finite group contains its identity and has positive order, so Nat.card G is positive and the divisor finset includes 1.",
+      "nonvacuity": "The divisor 1 provides an explicit index for every finite group in either existential branch.",
+      "quantifiers": "The maximum ranges over all positive divisors of the order of the current finite group.",
+      "scope_and_credit": "Equation (1.3) defines breadth over divisors of the group order. Its later computational reduction to exponent divisors is optional.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The use of ≤ includes equality and preserves the boundary between membership and failure of the order inequality.",
+      "clause": "breadth-class",
+      "conclusion": "The relation is the weak upper bound in (1.7), with the group order on the left and the quadratic product on the right.",
+      "definitions": "Nat.card is the group order, the repeated global breadth terms use the same group, and the right factor adds one.",
+      "dependencies": "The inequality uses the frozen breadth terms and ordinary natural arithmetic. It does not invoke the classification theorem.",
+      "hypotheses": "The class condition requires a finite group. Simplicity and absence of a nontrivial partition are additional conditions on the witnesses.",
+      "nonvacuity": "The fixed upstream result supplies a finite witness for each branch satisfying this particular bound.",
+      "quantifiers": "The formula applies to each of the two finite-group witnesses separately with its own order and breadth.",
+      "scope_and_credit": "Equation (1.7) credits the earlier introduction of the class to reference [8, Section 8]. The question about witnesses comes from the current authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order one a set with two distinct nonbottom subgroups is impossible. For nontrivial groups the uniqueness requirement forces a partition to have a member.",
+      "clause": "nontrivial-partition",
+      "conclusion": "The existence of this collection defines the partition predicate, and the two existential witnesses each require its negation.",
+      "definitions": "Nonbottom subgroups are nontrivial. Two distinct members implement the source condition that the partition is nontrivial.",
+      "dependencies": "The definition uses Subgroup, bottom, set membership and unique existence from Mathlib. The solution packages these same data as the upstream structure.",
+      "hypotheses": "The identity belongs to every subgroup, so the uniqueness quantifier explicitly applies only to elements different from the identity.",
+      "nonvacuity": "Two distinct members and their nontriviality prevent empty or singleton families from making the partition predicate true.",
+      "quantifiers": "The definition quantifies over a set of subgroups and requires a unique member for each nonidentity element of the ambient group.",
+      "scope_and_credit": "Definition 1.2 cites Baer. Its partition of a nontrivial group gives this predicate, with the natural false extension at order one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source defines partitions for nontrivial ambient groups and the target extends the two-member predicate at order one. Both fixed witnesses have order greater than one.",
+      "clause": "two-existence-claims",
+      "conclusion": "The positive target is the conjunction of both requested existence statements, using IsSimpleGroup and its negation in the respective branches.",
+      "definitions": "Each branch uses the same predicates for absence of a nontrivial partition and membership in the breadth class.",
+      "dependencies": "The target uses only Mathlib and its local definitions. The proposed positive proof imports the single fixed TrureTuring result to supply the witnesses.",
+      "hypotheses": "Each witness carries its own group structure and finiteness. The absence of a partition and the order inequality are required of both witnesses.",
+      "nonvacuity": "The pinned theorem supplies the alternating group on seven points and the product of the order-eight quaternion group with the cyclic group of order two.",
+      "quantifiers": "There are two independent existential choices of finite groups. The first is simple and the second satisfies the negation of simplicity.",
+      "scope_and_credit": "Muhie, Otera, and Russo pose the second sentence of Conjecture 4.3. TrureTuring supplies the later formal existence proof. The first sentence has its own universal scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "23a04cd34d9cd0764404d1d5b32eb08c32593831d907e64b63a73c44960c5e5d",
+  "repository": "lean4human/L4H-20261210-024527-1994-MuhieOteraRussoConjecture43Existence",
+  "reviewer_operation": "site-review-EmrXa986onmADF3WVG5dU1PAA3ng6IkMUqmZKn7NLEo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement matches the second sentence of Conjecture 4.3 when formulated as existential claims for both simplicity statuses. The two witnesses are finite, each lacks a nontrivial partition, and each satisfies (1.7). The root count, quotient and maximum implement (1.1)–(1.3) on positive order divisors. The subgroup conditions implement Definition 1.2. The first sentence in p. 13 has its own universal scope over Theorem 2.1.",
+  "source_digest": "f9d69e2f440bb97ef81e4836a4033e3ec29038a6a06a715bddbdf4950647f157",
+  "target_id": "proposition"
+}
