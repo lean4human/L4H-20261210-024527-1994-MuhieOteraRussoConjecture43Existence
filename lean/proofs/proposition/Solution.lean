@@ -15,6 +15,10 @@ private theorem muhieOteraRussoNoPartition {G : Type} [Group G]
     unique_member := hUnique
   }⟩
 
+private theorem muhieOteraRussoGlobalBreadth_eq (G : Type) [Group G] [Finite G] :
+    muhieOteraRussoGlobalBreadth G = globalBreadth G := by
+  unfold muhieOteraRussoGlobalBreadth globalBreadth <;> rfl
+
 theorem wishpool_solution : wishpool_target_prop := by
   have h :=
     D5.S3.FiniteGroups.MuhieOteraRussoExistence.exists_simple_and_nonsimple_nonpartitioned
@@ -22,9 +26,9 @@ theorem wishpool_solution : wishpool_target_prop := by
   constructor
   · obtain ⟨G, groupG, finiteG, hSimple, hPartition, hBreadth⟩ := h.1
     refine ⟨G, groupG, finiteG, hSimple, @muhieOteraRussoNoPartition G groupG hPartition, ?_⟩
-    simpa only [muhieOteraRussoGlobalBreadth, muhieOteraRussoLocalBreadth,
-      muhieOteraRussoRootCount, globalBreadth, localBreadth, rootCount] using hBreadth
+    rw [@muhieOteraRussoGlobalBreadth_eq G groupG finiteG]
+    exact hBreadth
   · obtain ⟨G, groupG, finiteG, hNonsimple, hPartition, hBreadth⟩ := h.2
     refine ⟨G, groupG, finiteG, hNonsimple, @muhieOteraRussoNoPartition G groupG hPartition, ?_⟩
-    simpa only [muhieOteraRussoGlobalBreadth, muhieOteraRussoLocalBreadth,
-      muhieOteraRussoRootCount, globalBreadth, localBreadth, rootCount] using hBreadth
+    rw [@muhieOteraRussoGlobalBreadth_eq G groupG finiteG]
+    exact hBreadth
